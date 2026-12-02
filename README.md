@@ -12,7 +12,7 @@ uv venv --seed
 
 Or activate the environment with `.venv\Scripts\Activate.ps1` and run `python mouse_jiggler.py`.
 
-`X` and `Y` are relative movement offsets in pixels. `Ctrl+C` stops the jiggler while the app is focused; the Stop button is always available.
+`X` and `Y` are relative movement offsets in pixels. Use **Pick screen coordinates** to hide the app and click a point on the screen; that point becomes an absolute target. `Ctrl+C` stops the jiggler while the app is focused.
 
 ## Build the Windows executable
 
