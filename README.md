@@ -26,6 +26,11 @@ uv venv --seed
 
 The executable is written to `dist\\MouseJiggler.exe`.
 
+The app supports two coordinate modes:
+
+- Enter X/Y manually for relative movement in pixels.
+- Choose **Pick screen coordinates**, then click anywhere on screen to set an absolute target point.
+
 ## GitHub build
 
 The workflow in `.github/workflows/build-windows.yml` builds the executable on every push and pull request. Download it from the workflow’s **Artifacts** section. To attach an `.exe` to a GitHub Release, push a version tag:

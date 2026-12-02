@@ -4,7 +4,7 @@ import sys
 from threading import Thread
 
 from PySide6.QtCore import QTimer, Qt, Signal
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import QDoubleValidator, QIntValidator, QKeySequence, QShortcut
 from PySide6.QtWidgets import QApplication, QFormLayout, QFrame, QGridLayout, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget
 
 
@@ -40,6 +40,11 @@ class MouseJiggler(QWidget):
     def _build_ui(self):
         self.x_input, self.y_input = QLineEdit("10"), QLineEdit("0")
         self.interval_input = QLineEdit("30")
+        self.x_input.setValidator(QIntValidator(-100000, 100000, self))
+        self.y_input.setValidator(QIntValidator(-100000, 100000, self))
+        interval_validator = QDoubleValidator(0.1, 86400.0, 2, self)
+        interval_validator.setNotation(QDoubleValidator.StandardNotation)
+        self.interval_input.setValidator(interval_validator)
         self.x_input.setPlaceholderText("e.g. 10")
         self.y_input.setPlaceholderText("e.g. 0")
         self.interval_input.setPlaceholderText("e.g. 30")
@@ -71,7 +76,7 @@ class MouseJiggler(QWidget):
         form.addRow("X movement", self.x_input)
         form.addRow("Y movement", self.y_input)
         form.addRow("Interval (seconds)", self.interval_input)
-        hint = QLabel("X/Y are relative movement in pixels.")
+        hint = QLabel("Manual values move relatively; picked points use absolute screen coordinates.")
         hint.setObjectName("hint")
         form.addRow("", hint)
 
@@ -136,7 +141,7 @@ class MouseJiggler(QWidget):
             QMessageBox.warning(self, "Picker unavailable", "Install the picker dependency with: pip install pynput")
             return
         self.picking = True
-        self.status.setText("Click anywhere on screen to pick coordinates…")
+        self.status.setText("Click anywhere on screen to choose a target…")
         self.pick_button.setText("Click a point on your screen…")
         self.hide()
 
